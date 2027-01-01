@@ -75,3 +75,9 @@ desktop.ini
 /third_party/aether/
 # The WARP engine the Android build copies in (scripts/build-android.ps1).
 /app/android/app/src/main/jniLibs/*/libaether.so
+
+# Private symbolication output (not distributed with builds).
+/.private-symbols/
+*.pdb
+*.symbols
+*.map.json

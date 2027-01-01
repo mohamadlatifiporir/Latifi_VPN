@@ -59,7 +59,7 @@ core_goflags="$goflags$local_ldflags"
 core_tags=''
 [ -z "$local_tags" ] || core_tags="-tags $local_tags"
 
-(cd "$root/app" && flutter pub get && flutter build linux --release --no-pub --dart-define=APP_VERSION="$version")
+(cd "$root/app" && flutter pub get && flutter build linux --release --no-pub --obfuscate --split-debug-info="$root/.private-symbols/linux" --dart-define=APP_VERSION="$version")
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT

@@ -42,5 +42,9 @@ for prefix,states in [
         icon = sq(128)
         if color:
             ImageDraw.Draw(icon).ellipse((88,88,123,123),fill=color,outline="#091c39",width=5)
-        save(f"{prefix}/{name}.png",icon.resize((64,64),Image.Resampling.LANCZOS))
+        size = 32 if prefix.startswith("core/") else 64
+        png = icon.resize((size, size), Image.Resampling.LANCZOS)
+        for x, y in ((0, 0), (0, size-1), (size-1, 0), (size-1, size-1)):
+            png.putpixel((x, y), (0, 0, 0, 0))
+        save(f"{prefix}/{name}.png", png)
         save(f"{prefix}/{name}.ico",icon,sizes=[(n,n) for n in (16,24,32,48,64,128)])

@@ -134,7 +134,7 @@ try {
     flutter pub get --offline
     if ($LASTEXITCODE -ne 0) { flutter pub get }
     if ($LASTEXITCODE -ne 0) { throw 'flutter pub get failed' }
-    flutter build apk --release --no-pub --split-per-abi --dart-define=APP_VERSION=$version
+    flutter build apk --release --no-pub --obfuscate --split-debug-info="$root/.private-symbols/android" --split-per-abi --dart-define=APP_VERSION=$version
     if ($LASTEXITCODE -ne 0) { throw 'flutter build failed' }
 } finally { Pop-Location }
 

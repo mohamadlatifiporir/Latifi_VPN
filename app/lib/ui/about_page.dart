@@ -106,7 +106,10 @@ class _AboutPageState extends State<AboutPage> {
                 label: const Text('@Latifi_VPN'),
               ),
               const SizedBox(height: 8),
-              Text('Based on Arman VPN • GPL-3.0', style: muted),
+              TextButton(
+                onPressed: () => openLink(context, 'https://github.com/$githubRepo/blob/main/NOTICE.md'),
+                child: const Text('GPL-3.0 • Licenses'),
+              ),
               const SizedBox(height: 20),
               _Line(label: l.appVersionLabel, value: appVersion),
               const Divider(height: 24),

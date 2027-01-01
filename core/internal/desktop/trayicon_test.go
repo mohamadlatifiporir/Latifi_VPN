@@ -7,7 +7,7 @@ import (
 )
 
 // Every tray state has its icon in both formats: a PNG with a transparent
-// corner and the symbol's white upright bar in the middle, and an ICO.
+// corner and a visible white symbol over the blue shield, and an ICO.
 func TestTrayIcons(t *testing.T) {
 	for _, name := range []string{iconRunning, iconRunningAsleep, iconSet, iconSetAsleep, iconWaiting, iconError, iconOff} {
 		data, err := trayFiles.ReadFile("tray/" + name + ".png")
@@ -24,8 +24,20 @@ func TestTrayIcons(t *testing.T) {
 		if _, _, _, a := img.At(0, 0).RGBA(); a != 0 {
 			t.Fatalf("%s: the corner should be transparent", name)
 		}
-		if r, g, b, _ := img.At(16, 13).RGBA(); r>>8 < 0xf0 || g>>8 < 0xf0 || b>>8 < 0xf0 {
-			t.Fatalf("%s: the middle should be the white bar", name)
+		white, opaque := 0, 0
+		for y := 6; y < 26; y++ {
+			for x := 6; x < 26; x++ {
+				r, g, b, a := img.At(x, y).RGBA()
+				if a>>8 >= 0xf0 {
+					opaque++
+					if r>>8 >= 0xe0 && g>>8 >= 0xe0 && b>>8 >= 0xe0 {
+						white++
+					}
+				}
+			}
+		}
+		if opaque < 100 || white < 8 {
+			t.Fatalf("%s: missing visible shield or white symbol (opaque=%d, white=%d)", name, opaque, white)
 		}
 		ico, err := trayFiles.ReadFile("tray/" + name + ".ico")
 		if err != nil || !bytes.Equal(ico[:4], []byte{0, 0, 1, 0}) {

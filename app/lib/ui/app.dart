@@ -34,7 +34,6 @@ ThemeData _theme(Brightness brightness, Locale locale) {
   // platform's typography for the remaining languages.
   final font = languageFont(locale.languageCode);
   final theme = ThemeData(
-    useMaterial3: true,
     colorScheme: scheme,
     fontFamily: font,
     scaffoldBackgroundColor: dark

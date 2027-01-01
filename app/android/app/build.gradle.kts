@@ -85,6 +85,9 @@ android {
             // a machine without the key) with the debug key, which cannot
             // update an installed release.
             signingConfig = signingConfigs.getByName(if (releaseKey.isEmpty) "debug" else "release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }

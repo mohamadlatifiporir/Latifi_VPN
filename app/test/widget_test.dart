@@ -3540,7 +3540,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('DNS'), findsOneWidget);
 
-    // The accounts page says where to make an account.
+    // The accounts page uses the Latifi catalog; no external signup guide.
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationRail),
@@ -3548,8 +3548,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text("Don't have a Firefox Account?"), findsOneWidget);
-    expect(find.text('accounts.firefox.com'), findsOneWidget);
+    expect(find.text("Don't have a Firefox Account?"), findsNothing);
+    expect(find.text('accounts.firefox.com'), findsNothing);
 
     await tester.tap(find.text('About'));
     await tester.pumpAndSettle();

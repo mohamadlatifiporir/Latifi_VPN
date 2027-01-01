@@ -54,7 +54,7 @@ core_goflags="$goflags$local_ldflags"
 core_tags=''
 [ -z "$local_tags" ] || core_tags="-tags $local_tags"
 
-(cd "$root/app" && flutter pub get && flutter build macos --release --no-pub --dart-define=APP_VERSION="$version")
+(cd "$root/app" && flutter pub get && flutter build macos --release --no-pub --obfuscate --split-debug-info="$root/.private-symbols/macos" --dart-define=APP_VERSION="$version")
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
@@ -121,5 +121,5 @@ mv "$app" "$dmg/"
 ln -s /Applications "$dmg/Applications"
 out="$root/dist/Arman-VPN-$version-macOS.dmg"
 rm -f "$out"
-hdiutil create -volname "Arman VPN" -srcfolder "$dmg" -ov -format UDZO "$out" >/dev/null
+hdiutil create -volname "Latifi VPN" -srcfolder "$dmg" -ov -format UDZO "$out" >/dev/null
 echo "Built $out ($(du -h "$out" | cut -f1)) and $archive ($(du -h "$archive" | cut -f1))"

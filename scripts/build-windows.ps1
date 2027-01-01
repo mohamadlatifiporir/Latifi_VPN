@@ -51,12 +51,13 @@ try {
     flutter pub get --offline
     if ($LASTEXITCODE -ne 0) { flutter pub get }
     if ($LASTEXITCODE -ne 0) { throw 'flutter pub get failed' }
-    flutter build windows --release --no-pub --dart-define=APP_VERSION=$version
+    flutter build windows --release --no-pub --obfuscate --split-debug-info="$root/.private-symbols/windows" --dart-define=APP_VERSION=$version
     if ($LASTEXITCODE -ne 0) { throw 'flutter build failed' }
 } finally { Pop-Location }
 
 New-Item -ItemType Directory -Force "$root\dist" | Out-Null
 Copy-Item "$root\app\build\windows\x64\runner\Release" $out -Recurse
+Get-ChildItem $out -Recurse -File -Filter *.pdb | Remove-Item -Force
 # Without it the window stays empty on copies of Windows that lack their own
 # (app\windows\CMakeLists.txt copies it from the Windows SDK).
 if (-not (Test-Path "$out\d3dcompiler_47.dll")) {

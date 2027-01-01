@@ -1,0 +1,74 @@
+name: Publish Latifi VPN 1.1.0 Preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-preview-3.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: latifi-preview-build-3
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'mohamadlatifiporir/Latifi_VPN' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '53120201239'
+      BUILD_SHA: '6205fbfd8016531013bc3e753652a51590f15145'
+      TAG: 'preview-1.1.0-build3'
+    steps:
+      - name: Verify successful build and download its original artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > run.json
+          jq -e --arg sha "$BUILD_SHA" '.head_sha == $sha and .conclusion == "success" and .event == "push" and .head_branch == "main"' run.json
+          mkdir -p collected release
+          for name in android windows macos linux linux-desktop-amd64 linux-desktop-arm64; do
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "collected/$name"
+            test -n "$(find "collected/$name" -maxdepth 1 -type f -print -quit)"
+          done
+          shopt -s nullglob
+          for file in collected/*/*; do
+            test -f "$file"
+            name="$(basename "$file")"
+            case "$name" in
+              Arman-VPN-*) dest="Latifi-VPN-${name#Arman-VPN-}" ;;
+              arman-vpn-core-*) dest="latifi-vpn-core-${name#arman-vpn-core-}" ;;
+              *) echo "Unexpected artifact: $name"; exit 1 ;;
+            esac
+            test ! -e "release/$dest"
+            cp -- "$file" "release/$dest"
+          done
+          test -f release/Latifi-VPN-Android-universal.apk
+          test -f release/Latifi-VPN-Windows-Setup-x64.exe
+          test -f release/Latifi-VPN-macOS.dmg
+          (cd release && sha256sum * > SHA256SUMS.txt)
+      - name: Publish downloadable preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Preview already exists; refusing to overwrite assets."
+            exit 0
+          fi
+          cat > notes.md <<'NOTES'
+          ## Latifi VPN 1.1.0 — نسخه آزمایشی
+
+          خروجی‌های بیلد موفق شماره ۳ برای Android، Windows، macOS و Linux.
+
+          - Android: APK عمومی و نسخه‌های اختصاصی معماری
+          - Windows: نصب‌کننده و بسته فشرده
+          - macOS: DMG و بسته فشرده
+          - Linux: بسته‌های دسکتاپ x64 و ARM64 و هسته سرویس
+
+          **توجه:** فایل‌های APK با کلید آزمایشی امضا شده‌اند؛ این انتشار برای آزمایش است و به‌روزرسانی خودکار امضاشده ندارد. آزمون‌های اختیاری macOS به‌طور کامل موفق نبودند؛ سازگاری و نصب همه سیستم‌ها تأیید نشده است. SHA256SUMS.txt برای بررسی یکپارچگی فایل‌هاست و امضای رسمی ندارد.
+
+          [کانال تلگرام — جهت دریافت آپدیت عضو شوید](https://t.me/Latifi_VPN)
+
+          [سورس و مجوز](https://github.com/mohamadlatifiporir/Latifi_VPN/tree/6205fbfd8016531013bc3e753652a51590f15145) · [نتیجه بیلد](https://github.com/mohamadlatifiporir/Latifi_VPN/actions/runs/53120201239)
+          NOTES
+          gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --target "$BUILD_SHA" --prerelease --latest=false --title "Latifi VPN 1.1.0 | Preview" --notes-file notes.md

@@ -15,7 +15,7 @@ Latifi VPN یک کلاینت مستقل و متن‌باز VPN است که بر�
 
 ## دریافت برنامه
 
-نسخه‌های آزمایشی پس از موفقیت بیلد از بخش [Actions](https://github.com/mohamadlatifiporir/Latifi_VPN/actions) قابل دریافت هستند.
+فایل‌های نصب Android، Windows، macOS و Linux از بخش [Releases](https://github.com/mohamadlatifiporir/Latifi_VPN/releases) قابل دریافت هستند. نسخه آزمایشی برای تست ارائه می‌شود.
 
 ## فهرست حساب‌ها
 

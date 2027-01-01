@@ -14,6 +14,7 @@ import '../core/core_controller.dart';
 import '../desktop/desktop_bridge.dart';
 import '../l10n/app_localizations.dart';
 import 'signin_dialog.dart';
+import 'latifi_account_picker.dart';
 import 'widgets.dart';
 
 /// Whether this platform has the in-app browser for the browser sign-in
@@ -36,6 +37,12 @@ Future<void> startAddAccount(
   AppSettings settings, {
   String email = '',
 }) async {
+  if (email.isEmpty) {
+    final selected = await showLatifiAccountPicker(context);
+    if (selected == null || !context.mounted) return;
+    await showSignInDialog(context, core, email: selected);
+    return;
+  }
   if (settings.signInMethod == SignInMethod.browser && browserSignInSupported) {
     await _openBrowserSignIn(
       Navigator.of(context, rootNavigator: true),

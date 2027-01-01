@@ -30,7 +30,7 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/logo.png',
+    'assets/latifi_icon.webp',
     width: size,
     height: size,
     filterQuality: FilterQuality.medium,

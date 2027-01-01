@@ -10,7 +10,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'Arman VPN';
+  String get appTitle => 'Latifi VPN';
 
   @override
   String get navOverview => 'Aperçu';
@@ -1315,7 +1315,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String updateDeniedMac(String version) {
-    return 'macOS n\'a pas laissé l\'application se mettre à jour vers la version $version. Autorisez Arman VPN dans System Settings › Privacy & Security › App Management, ou téléchargez la nouvelle version.';
+    return 'macOS n\'a pas laissé l\'application se mettre à jour vers la version $version. Autorisez Latifi VPN dans System Settings › Privacy & Security › App Management, ou téléchargez la nouvelle version.';
   }
 
   @override
@@ -1774,7 +1774,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le service TUN est plus récent que cette application. Mettez l\'application à jour pour utiliser le mode TUN.';
 
   @override
-  String get tunBusy => 'Une autre copie de Arman VPN utilise le mode TUN.';
+  String get tunBusy => 'Une autre copie de Latifi VPN utilise le mode TUN.';
 
   @override
   String get tunNoDriver =>
@@ -1801,11 +1801,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Arman VPN veut installer le service du mode TUN.';
+      'Latifi VPN veut installer le service du mode TUN.';
 
   @override
   String get tunRemovePrompt =>
-      'Arman VPN veut supprimer le service du mode TUN.';
+      'Latifi VPN veut supprimer le service du mode TUN.';
 
   @override
   String tunRemoveFailed(String error) {

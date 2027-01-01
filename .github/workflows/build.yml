@@ -15,7 +15,7 @@
 #   PROFILE_MODULE_REPO        the profile's repository, owner/name
 #   PROFILE_MODULE_KEY         a read-only deploy key for that repository
 #   PROFILE_RELAY_KEY          the key the profile is built with
-name: Build
+name: Latifi VPN Build
 
 on:
   push:
@@ -48,6 +48,13 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - id: version
         name: Version
         run: |
@@ -120,10 +127,17 @@ jobs:
     needs: test
     # Built unless the repository variable PLATFORMS (Settings, Secrets and
     # variables, Actions, Variables) is set and leaves it out, e.g. "linux".
-    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'windows'))
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'windows'))
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -173,10 +187,17 @@ jobs:
 
   android:
     needs: test
-    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'android'))
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'android'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -291,10 +312,17 @@ jobs:
 
   linux:
     needs: test
-    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'linux'))
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'linux'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -320,7 +348,7 @@ jobs:
 
   linux-desktop:
     needs: test
-    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'linux'))
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'linux'))
     strategy:
       matrix:
         include:
@@ -332,6 +360,13 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -450,10 +485,17 @@ jobs:
 
   macos:
     needs: test
-    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'macos'))
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'macos'))
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -564,6 +606,13 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Generate Latifi VPN icons
+        run: |
+          python -m pip install Pillow==12.0.0
+          python app/tool/latifi_icons.py
       - uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
